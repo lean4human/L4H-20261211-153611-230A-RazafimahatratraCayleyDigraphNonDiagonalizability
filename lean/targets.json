@@ -24,6 +24,30 @@
           "value": "这一猜想要求把对同一凯莱有向图族已知的有限范围不可对角化结论推广到所给同余类的全部参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The cardinality three is included, and characteristic three is supported by the set definition even when the three connection families coincide. The statement extends beyond the computational range in the paper.",
+        "correspondence": {
+          "conclusion": "There are no square complex matrices on the vertex set with the first invertible and the second diagonal that intertwine the adjacency matrix in the order specified in Section One.",
+          "correspondence": "Finite fields of a prescribed size give isomorphic projective groups and transport the transvection, connection set, and adjacency matrix. The resulting change of vertex indices preserves diagonalizability.",
+          "definitions": "The target takes the center quotient of the determinant-one group in dimension two and uses the projective class of the upper unit transvection. The three conjugate families form a set. The complex matrix has source rows and target columns with an entry of one exactly on each arc.",
+          "hypotheses": "The universally quantified field has finite carrier and odd characteristic, and its cardinality leaves remainder three upon division by four. This covers precisely the stipulated odd prime powers, with the exponent understood to be positive.",
+          "reviewer": "site-review-j9iPioGaZwPbJDxcafjfaAnY-bQIdSIHkmPLcEA8DSA",
+          "scope": "The proposition concerns the entire congruence class and the specific family from Section Two. The independent questions about the zero eigenvalue, detection at zero, and the reduced matrix rank difference appear in Question Four point Two.",
+          "source_statement": "Conjecture Four point One of the first arXiv version asserts that the specific digraph from Section Two is non-diagonalizable for every odd prime power that leaves remainder three upon division by four."
+        },
+        "dependencies": "Mathlib supplies the finite field, special and projective matrix groups, conjugacy, finite matrix indexing, and units. The frozen declaration defines its own connection set and matrix and imports no result that settles the conjecture.",
+        "domains": "The coefficient field for the projective group is finite. Both vertex indices are in the product of two copies of that group, and the adjacency, change of basis, and diagonal matrices all have complex entries.",
+        "evidence": {
+          "audit_sha256": "7acbefeeb743c01368cce2091d72cdb910bb3d05e4b64fb817a122c289069245",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63ce0ffa10cffba40b3b139ae4956da62bc51bfef741a8933a919f9dc630d644"
+        },
+        "nonvacuity": "The field of three elements satisfies both field hypotheses. Its projective group has an identity vertex, and the conjugacy class of the designated transvection contributes elements to the connection set.",
+        "preparer": "site-publication-2a6750f71c3ba72e7a34f45ae9d2108614710e99",
+        "reviewer": "site-review-j9iPioGaZwPbJDxcafjfaAnY-bQIdSIHkmPLcEA8DSA",
+        "source_sha256": "c9ce771c41da4ea8b7d30d4d55906ffa600b6efb5ccb5965b4bd761cf7cf49ed",
+        "target_digest": "67ea204333e1bb2ee69a9d1cb5d6d88ce0210c7546dc06fa4fa1a9b7d9d92923"
+      },
       "source": {
         "authors": [
           "Andriaherimanana Sarobidy Razafimahatratra"
@@ -34,7 +58,7 @@
         "revision": "2a6750f71c3ba72e7a34f45ae9d2108614710e99",
         "sha256": "c9ce771c41da4ea8b7d30d4d55906ffa600b6efb5ccb5965b4bd761cf7cf49ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "67ea204333e1bb2ee69a9d1cb5d6d88ce0210c7546dc06fa4fa1a9b7d9d92923"
     }
   }
