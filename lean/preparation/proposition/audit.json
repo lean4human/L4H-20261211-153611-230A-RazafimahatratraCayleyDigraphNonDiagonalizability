@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field of three elements satisfies the congruence. There is no restriction to prime fields or to the sizes in the computation.",
+      "clause": "field-range",
+      "conclusion": "The field hypotheses precede the conclusion about the specified adjacency matrix and apply uniformly to every field in the domain.",
+      "definitions": "The natural cardinality of the field is the source parameter, and the ring characteristic is the prime underlying that size.",
+      "dependencies": "The correspondence uses the existence and uniqueness up to isomorphism of finite fields of prime power order and the Mathlib finite cardinality.",
+      "hypotheses": "A finite field has prime characteristic and cardinality a positive power of that prime. The two Lean premises impose the odd prime and the required residue.",
+      "nonvacuity": "The field of three elements inhabits the quantified domain, and so do the admissible odd powers of three.",
+      "quantifiers": "The universal quantifier ranges over finite fields and requires the asserted property at each admissible field size.",
+      "scope_and_credit": "The residue restriction and the all-parameters scope come from Razafimahatratra’s Conjecture Four point One. The smallest case is stated in Remark Four point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The center quotient and the transvection are defined at the smallest admissible size. The source remark identifies the projective group at that size with the alternating group on four letters.",
+      "clause": "projective-group-and-transvection",
+      "conclusion": "The image of the designated matrix is the element whose conjugates generate the connection set, and the square of the group as a product type is the vertex set.",
+      "definitions": "The projective special linear group is the quotient of the special linear group by its center, which consists of the two scalar signs in odd characteristic. The transvection adds one in row zero and column one of the identity matrix.",
+      "dependencies": "Mathlib supplies the special linear group, its center quotient, and the transvection. The row and column order also agrees with the upstream Blueprint definition of the same element.",
+      "hypotheses": "The dimension is two and the coefficient field is the one quantified in the target. Odd characteristic gives the center description used in the source.",
+      "nonvacuity": "The upper off-diagonal entry is one, so the transvection is noncentral and has a nonidentity image in the quotient.",
+      "quantifiers": "For each admissible field the target specifies one fixed projective group and one fixed element coming from the unit upper transvection.",
+      "scope_and_credit": "The designated matrix and projective group come from Section Two of Razafimahatratra’s paper and determine the same vertex set as its Cayley construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In characteristic three each conjugate has order three, so the three pair expressions can be written as the same pair. Set membership makes the multiplicity one.",
+      "clause": "connection-set",
+      "conclusion": "The set of connection elements is the union of the three families, so duplicate representatives describe a single connection element.",
+      "definitions": "The three families are the pair with its inverse, the pair with its square, and the pair with inverse square followed by inverse, exactly as listed in Section Two.",
+      "dependencies": "The source gives the explicit three-family expression for the orbit union. Lean uses group conjugacy, inverse, natural powers and set membership.",
+      "hypotheses": "The conjugacy relation is evaluated in the projective group attached to the chosen field. The text and Lean both use the same group element for the two coordinates of each pair.",
+      "nonvacuity": "The designated projective element is conjugate to itself and supplies a connection element through the first family.",
+      "quantifiers": "Membership holds when there exists a conjugate of the fixed transvection for which one of the three specified ordered pair equalities holds.",
+      "scope_and_credit": "Section Two supplies the equivalent explicit connection set of the original conjecture. The fixed upstream zero-eigenvalue declaration uses these same families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal vertices the tested product is the identity. The nonidentity transvection conjugates ensure the identity pair is absent, giving zero on the diagonal of the adjacency matrix.",
+      "clause": "arc-and-adjacency",
+      "conclusion": "The matrix in the target is precisely the adjacency matrix in the source and therefore uses the source convention in the diagonalizability equation.",
+      "definitions": "The arc condition tests whether the target multiplied by the inverse of the source lies in the connection set. The complex entry is one exactly on this event and is zero otherwise.",
+      "dependencies": "The matrix uses classical decidability of the membership proposition. The product vertex type is finite because the field, matrix group, and quotient are finite.",
+      "hypotheses": "Both vertices lie in the product of the two projective groups. Membership is tested in the same group product with its componentwise multiplication.",
+      "nonvacuity": "The vertex set contains the identity pair, and multiplying a source by a connection element on the left produces an outgoing arc.",
+      "quantifiers": "For every ordered pair of vertices the row is indexed by the source and the column is indexed by the target.",
+      "scope_and_credit": "The formula combines the row convention and Cayley arc definition of Section One with the specific digraph defined in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same obligation applies at cardinality three and at admissible sizes above one hundred. Diagonal entries of the candidate diagonal matrix may have any complex value.",
+      "clause": "complex-nondiagonalizability",
+      "conclusion": "The target rules out an invertible complex change of basis and a diagonal complex matrix satisfying the intertwining equation. This is the affirmative direction of the non-diagonalizability conjecture.",
+      "definitions": "A unit is an invertible element in the square matrix ring, and a diagonal matrix has zero entries off the diagonal. The equation places the adjacency matrix on the left of the invertible matrix.",
+      "dependencies": "Matrix multiplication on the finite index type and the matrix ring unit predicate implement the Section One definition using Mathlib.",
+      "hypotheses": "The matrix ring uses the finite product vertex type and complex coefficients. The conjecture imposes no eigenvalue, rank, or primitivity assumption in addition to the field hypotheses.",
+      "nonvacuity": "Admissible fields and their vertex sets exist, and the invertibility and diagonal conditions have identity matrices as possible candidates before the equation is imposed.",
+      "quantifiers": "At every field satisfying the hypotheses the proposition negates the existence of two complex matrices. Diagonality is imposed for every pair of distinct vertex indices.",
+      "scope_and_credit": "Razafimahatratra posed this assertion in Conjecture Four point One. The finite calculations and the zero-eigenvalue theorem address the documented special cases and a separate question, respectively.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63ce0ffa10cffba40b3b139ae4956da62bc51bfef741a8933a919f9dc630d644",
+  "repository": "lean4human/L4H-20261211-153611-230A-RazafimahatratraCayleyDigraphNonDiagonalizability",
+  "reviewer_operation": "site-review-j9iPioGaZwPbJDxcafjfaAnY-bQIdSIHkmPLcEA8DSA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sections One and Two give the complex diagonalization criterion, the arc and adjacency conventions, and the exact projective group, transvection, and connection set. Conjecture Four point One quantifies over every odd prime power in the stated residue class. The anchors cover these inputs and the complete conclusion, including size three. Question Four point Two, the finite computations, and the direct product corollary are separately stated items with their own conclusions.",
+  "source_digest": "c9ce771c41da4ea8b7d30d4d55906ffa600b6efb5ccb5965b4bd761cf7cf49ed",
+  "target_id": "proposition"
+}

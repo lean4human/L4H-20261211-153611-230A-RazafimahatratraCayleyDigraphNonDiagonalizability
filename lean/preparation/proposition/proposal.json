@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parameter $q=p^n$ ranges over powers of odd primes $p$ with integer exponent $n\\ge 1$ and $q\\equiv 3\\pmod{4}$. In particular, the range includes $q=3$.",
+      "id": "field-range",
+      "lean_fragment": "  ∀ (F : Type) [Field F] [Finite F],\n    Odd (ringChar F) → Nat.card F % 4 = 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an odd prime power $q$, let $G_q=\\operatorname{SL}_2(\\mathbb F_q)/\\{\\pm I\\}$, and let $h$ be the class in $G_q$ of the matrix $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$.",
+      "id": "projective-group-and-transvection",
+      "lean_fragment": "    let h : PSL(2, F) :=\n      (QuotientGroup.mk' (Subgroup.center (SL(2, F))))\n        (Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : F))\n    let V := PSL(2, F) × PSL(2, F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_q$ be the set of all pairs of the forms $(x,x^{-1})$, $(x,x^2)$ and $(x^{-2},x^{-1})$, where $x$ ranges over the conjugates of $h$ in $G_q$.",
+      "id": "connection-set",
+      "lean_fragment": "    let C : Set V :=\n      {c | ∃ x : PSL(2, F), IsConj h x ∧\n        (c = (x, x⁻¹) ∨ c = (x, x ^ 2) ∨ c = ((x ^ 2)⁻¹, x⁻¹))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Gamma_q$ be the Cayley digraph on $G_q\\times G_q$ with an arc from $u$ to $v$ exactly when $vu^{-1}\\in C_q$. Its complex adjacency matrix $A_q$ has entry $1$ at $(u,v)$ when there is an arc from $u$ to $v$, and entry $0$ otherwise.",
+      "id": "arc-and-adjacency",
+      "lean_fragment": "    let A : Matrix V V ℂ := by\n      classical\n      exact fun u v => if v * u⁻¹ ∈ C then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd prime power $q\\equiv 3\\pmod{4}$, the matrix $A_q$ is not diagonalizable over $\\mathbb C$. Equivalently, there do not exist an invertible complex matrix $P$ and a diagonal complex matrix $D$, both indexed by $G_q\\times G_q$, with $A_qP=PD$.",
+      "id": "complex-nondiagonalizability",
+      "lean_fragment": "    letI : Fintype V := Fintype.ofFinite _\n    letI : DecidableEq V := Classical.decEq _\n    ¬ ∃ P D : Matrix V V ℂ,\n      IsUnit P ∧ (∀ i j : V, i ≠ j → D i j = 0) ∧ A * P = P * D",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a6750f71c3ba72e7a34f45ae9d2108614710e99",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes the projective special linear group, the connection set formed from conjugates of a transvection, and the complex adjacency matrix. It asks for a uniform proof that the matrix cannot be diagonalized, or a counterexample within the stated range.",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra posed Conjecture Four point One in the first version of the preprint, proved the finite range in Theorem One point Two, and recorded the smallest case in Remark Four point Three.",
+      "motivation": "The paper verifies failure of complex diagonalization for a finite range of the constructed Cayley digraphs. Conjecture Four point One asks whether it persists throughout the class of odd prime powers that leave remainder three upon division by four.",
+      "statement": "For an odd prime power $q$, let $G_q=\\operatorname{SL}_2(\\mathbb F_q)/\\{\\pm I\\}$, and let $h$ be the class in $G_q$ of the matrix $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$. Let $C_q$ be the set of all pairs of the forms $(x,x^{-1})$, $(x,x^2)$ and $(x^{-2},x^{-1})$, where $x$ ranges over the conjugates of $h$ in $G_q$.\n\nLet $\\Gamma_q$ be the Cayley digraph on $G_q\\times G_q$ with an arc from $u$ to $v$ exactly when $vu^{-1}\\in C_q$. Its complex adjacency matrix $A_q$ has entry $1$ at $(u,v)$ when there is an arc from $u$ to $v$, and entry $0$ otherwise.\n\nFor every odd prime power $q\\equiv 3\\pmod{4}$, the matrix $A_q$ is not diagonalizable over $\\mathbb C$. Equivalently, there do not exist an invertible complex matrix $P$ and a diagonal complex matrix $D$, both indexed by $G_q\\times G_q$, with $A_qP=PD$.",
+      "title": "Non-diagonalizability of Razafimahatratra’s Cayley digraphs"
+    },
+    "zh": {
+      "contribution": "形式化目标固定射影特殊线性群、由平移型初等矩阵的共轭类构成的连接集，以及复邻接矩阵。所求是覆盖给定参数范围的不可对角化证明，或该范围内的一个反例。",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra 在预印本第一版提出猜想四点一，在定理一点二证明有限范围内的结论，并在注四点三记载最小参数的情形。",
+      "motivation": "论文在有限范围内验证了所构造的凯莱有向图的复邻接矩阵不可对角化。猜想四点一问，这一性质是否适用于除以四余三的每个奇素数幂。",
+      "statement": "设 $q$ 为奇素数幂，令 $G_q=\\operatorname{SL}_2(\\mathbb F_q)/\\{\\pm I\\}$，并令 $h$ 为矩阵 $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ 在 $G_q$ 中的像。令 $C_q$ 为形如 $(x,x^{-1})$、$(x,x^2)$ 或 $(x^{-2},x^{-1})$ 的有序对组成的集合，其中 $x$ 遍历 $h$ 在 $G_q$ 中的全部共轭元。\n\n令 $\\Gamma_q$ 为 $G_q\\times G_q$ 上的凯莱有向图。当且仅当 $vu^{-1}\\in C_q$ 时，从 $u$ 到 $v$ 有一条弧。其复邻接矩阵 $A_q$ 的 $(u,v)$ 项在从 $u$ 到 $v$ 有弧时为 $1$，其余为 $0$。\n\n对每个满足 $q\\equiv 3\\pmod{4}$ 的奇素数幂 $q$，矩阵 $A_q$ 在 $\\mathbb C$ 上不可对角化。等价地，不存在均以 $G_q\\times G_q$ 为行列指标的可逆复矩阵 $P$ 和复对角矩阵 $D$ 使得 $A_qP=PD$。",
+      "title": "Razafimahatratra 凯莱有向图的不可对角化猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-153611-230A-RazafimahatratraCayleyDigraphNonDiagonalizability",
+  "review_scope": {
+    "boundary_cases": "The cardinality three is included, and characteristic three is supported by the set definition even when the three connection families coincide. The statement extends beyond the computational range in the paper.",
+    "correspondence": {
+      "conclusion": "There are no square complex matrices on the vertex set with the first invertible and the second diagonal that intertwine the adjacency matrix in the order specified in Section One.",
+      "correspondence": "Finite fields of a prescribed size give isomorphic projective groups and transport the transvection, connection set, and adjacency matrix. The resulting change of vertex indices preserves diagonalizability.",
+      "definitions": "The target takes the center quotient of the determinant-one group in dimension two and uses the projective class of the upper unit transvection. The three conjugate families form a set. The complex matrix has source rows and target columns with an entry of one exactly on each arc.",
+      "hypotheses": "The universally quantified field has finite carrier and odd characteristic, and its cardinality leaves remainder three upon division by four. This covers precisely the stipulated odd prime powers, with the exponent understood to be positive.",
+      "reviewer": "site-review-j9iPioGaZwPbJDxcafjfaAnY-bQIdSIHkmPLcEA8DSA",
+      "scope": "The proposition concerns the entire congruence class and the specific family from Section Two. The independent questions about the zero eigenvalue, detection at zero, and the reduced matrix rank difference appear in Question Four point Two.",
+      "source_statement": "Conjecture Four point One of the first arXiv version asserts that the specific digraph from Section Two is non-diagonalizable for every odd prime power that leaves remainder three upon division by four."
+    },
+    "dependencies": "Mathlib supplies the finite field, special and projective matrix groups, conjugacy, finite matrix indexing, and units. The frozen declaration defines its own connection set and matrix and imports no result that settles the conjecture.",
+    "domains": "The coefficient field for the projective group is finite. Both vertex indices are in the product of two copies of that group, and the adjacency, change of basis, and diagonal matrices all have complex entries.",
+    "nonvacuity": "The field of three elements satisfies both field hypotheses. Its projective group has an identity vertex, and the conjugacy class of the designated transvection contributes elements to the connection set.",
+    "preparer": "site-publication-2a6750f71c3ba72e7a34f45ae9d2108614710e99",
+    "reviewer": "site-review-j9iPioGaZwPbJDxcafjfaAnY-bQIdSIHkmPLcEA8DSA",
+    "source_sha256": "c9ce771c41da4ea8b7d30d4d55906ffa600b6efb5ccb5965b4bd761cf7cf49ed",
+    "target_digest": "67ea204333e1bb2ee69a9d1cb5d6d88ce0210c7546dc06fa4fa1a9b7d9d92923"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andriaherimanana Sarobidy Razafimahatratra"
+    ],
+    "locator": "Section Four, Conjecture Four point One",
+    "path": "README.md",
+    "prior_credit": "Andriaherimanana Sarobidy Razafimahatratra posed the conjecture. The same paper proves the finite range in Theorem One point Two and records the smallest case in Remark Four point Three.",
+    "revision": "2a6750f71c3ba72e7a34f45ae9d2108614710e99",
+    "sha256": "c9ce771c41da4ea8b7d30d4d55906ffa600b6efb5ccb5965b4bd761cf7cf49ed"
+  },
+  "source_digest": "c9ce771c41da4ea8b7d30d4d55906ffa600b6efb5ccb5965b4bd761cf7cf49ed",
+  "sources": {
+    "README.md": {
+      "sha256": "c9ce771c41da4ea8b7d30d4d55906ffa600b6efb5ccb5965b4bd761cf7cf49ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped MatrixGroups in\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Finite F],\n    Odd (ringChar F) → Nat.card F % 4 = 3 →\n    let h : PSL(2, F) :=\n      (QuotientGroup.mk' (Subgroup.center (SL(2, F))))\n        (Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : F))\n    let V := PSL(2, F) × PSL(2, F)\n    let C : Set V :=\n      {c | ∃ x : PSL(2, F), IsConj h x ∧\n        (c = (x, x⁻¹) ∨ c = (x, x ^ 2) ∨ c = ((x ^ 2)⁻¹, x⁻¹))}\n    let A : Matrix V V ℂ := by\n      classical\n      exact fun u v => if v * u⁻¹ ∈ C then 1 else 0\n    letI : Fintype V := Fintype.ofFinite _\n    letI : DecidableEq V := Classical.decEq _\n    ¬ ∃ P D : Matrix V V ℂ,\n      IsUnit P ∧ (∀ i j : V, i ≠ j → D i j = 0) ∧ A * P = P * D\n",
+    "state": "preparing",
+    "target_digest": "67ea204333e1bb2ee69a9d1cb5d6d88ce0210c7546dc06fa4fa1a9b7d9d92923"
+  },
+  "target_id": "proposition"
+}
