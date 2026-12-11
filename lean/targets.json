@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-153611-230A-RazafimahatratraCayleyDigraphNonDiagonalizability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an odd prime power $q$, let $G_q=\\operatorname{SL}_2(\\mathbb F_q)/\\{\\pm I\\}$, and let $h$ be the class in $G_q$ of the matrix $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$. Let $C_q$ be the set of all pairs of the forms $(x,x^{-1})$, $(x,x^2)$ and $(x^{-2},x^{-1})$, where $x$ ranges over the conjugates of $h$ in $G_q$.\n\nLet $\\Gamma_q$ be the Cayley digraph on $G_q\\times G_q$ with an arc from $u$ to $v$ exactly when $vu^{-1}\\in C_q$. Its complex adjacency matrix $A_q$ has entry $1$ at $(u,v)$ when there is an arc from $u$ to $v$, and entry $0$ otherwise.\n\nFor every odd prime power $q\\equiv 3\\pmod{4}$, the matrix $A_q$ is not diagonalizable over $\\mathbb C$. Equivalently, there do not exist an invertible complex matrix $P$ and a diagonal complex matrix $D$, both indexed by $G_q\\times G_q$, with $A_qP=PD$.",
+          "title": "Non-diagonalizability of Razafimahatratra’s Cayley digraphs",
+          "value": "The conjecture asks for a uniform extension of the finite non-diagonalizability results to the entire proposed residue class in the same Cayley digraph family."
+        },
+        "zh": {
+          "statement": "设 $q$ 为奇素数幂，令 $G_q=\\operatorname{SL}_2(\\mathbb F_q)/\\{\\pm I\\}$，并令 $h$ 为矩阵 $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ 在 $G_q$ 中的像。令 $C_q$ 为形如 $(x,x^{-1})$、$(x,x^2)$ 或 $(x^{-2},x^{-1})$ 的有序对组成的集合，其中 $x$ 遍历 $h$ 在 $G_q$ 中的全部共轭元。\n\n令 $\\Gamma_q$ 为 $G_q\\times G_q$ 上的凯莱有向图。当且仅当 $vu^{-1}\\in C_q$ 时，从 $u$ 到 $v$ 有一条弧。其复邻接矩阵 $A_q$ 的 $(u,v)$ 项在从 $u$ 到 $v$ 有弧时为 $1$，其余为 $0$。\n\n对每个满足 $q\\equiv 3\\pmod{4}$ 的奇素数幂 $q$，矩阵 $A_q$ 在 $\\mathbb C$ 上不可对角化。等价地，不存在均以 $G_q\\times G_q$ 为行列指标的可逆复矩阵 $P$ 和复对角矩阵 $D$ 使得 $A_qP=PD$。",
+          "title": "Razafimahatratra 凯莱有向图的不可对角化猜想",
+          "value": "这一猜想要求把对同一凯莱有向图族已知的有限范围不可对角化结论推广到所给同余类的全部参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andriaherimanana Sarobidy Razafimahatratra"
+        ],
+        "locator": "Section Four, Conjecture Four point One",
+        "path": "README.md",
+        "prior_credit": "Andriaherimanana Sarobidy Razafimahatratra posed the conjecture. The same paper proves the finite range in Theorem One point Two and records the smallest case in Remark Four point Three.",
+        "revision": "2a6750f71c3ba72e7a34f45ae9d2108614710e99",
+        "sha256": "c9ce771c41da4ea8b7d30d4d55906ffa600b6efb5ccb5965b4bd761cf7cf49ed"
+      },
+      "state": "preparing",
+      "target_digest": "67ea204333e1bb2ee69a9d1cb5d6d88ce0210c7546dc06fa4fa1a9b7d9d92923"
+    }
+  }
 }
